@@ -54,7 +54,9 @@ const boughtMints = new Set<string>();
 let firstSlot = -1;
 
 function priceOf(vq: bigint, vt: bigint): number {
-  return vt > 0n ? Number(vq) / Number(vt) : 0;
+  if (vt <= 0n || vq <= 0n) return 0;
+  const p = Number(vq) / Number(vt);
+  return Number.isFinite(p) && p > 0 ? p : 0;
 }
 
 // Liquidation value of a token amount at current reserves, fees deducted.
